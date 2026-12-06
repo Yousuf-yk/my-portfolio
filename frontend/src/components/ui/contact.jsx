@@ -11,7 +11,7 @@ function Contact() {
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 flex items-center gap-3">
           <span className="h-px w-8 bg-[var(--text-secondary)]" />
-          <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--text-secondary)]">
+          <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B86F53]">
             Have something in mind?
           </p>
         </div>

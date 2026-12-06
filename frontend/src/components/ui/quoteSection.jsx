@@ -28,7 +28,7 @@ function QuoteSection() {
           <div className="mt-8 flex items-center gap-3">
             <span className="h-px w-7 bg-[var(--text-secondary)]" />
 
-            <p className="text-xs font-medium tracking-wide text-[var(--text-secondary)]">
+            <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B86F53]">
               {quote.author}
             </p>
           </div>

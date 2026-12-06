@@ -10,7 +10,7 @@ import cert3 from "../../assets/certificates/certi3.jpeg";
 import cert4 from "../../assets/certificates/certi4.jpeg";
 import cert5 from "../../assets/certificates/certi5.jpeg";
 import cert6 from "../../assets/certificates/certi6.jpeg";
-import cert7 from "../../assets/certificates/certi7.jpeg";  
+import cert7 from "../../assets/certificates/certi7.jpeg";
 import cert8 from "../../assets/certificates/certi8.jpeg";
 
 function BlogAndCertificates() {
@@ -48,21 +48,16 @@ function BlogAndCertificates() {
                 <div className="mb-8 border-b border-[var(--border-color)] pb-6 sm:mb-10 sm:pb-7">
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                         <div>
-                            <div className="mb-3 flex items-center gap-2">
-                                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                            <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B86F53]">
+                               Knowledge & Achievements
+                            </p>
 
-                                <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-emerald-600 sm:text-[11px]">
-                                    Knowledge & Achievements
-                                </span>
-                            </div>
-
-                            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-[42px]">
+                            <h2 className="text-2xl font-bold tracking-tight text-[var(--text-main)] sm:text-3xl">
                                 What I’ve been learning
                             </h2>
 
-                            <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--text-secondary)] sm:text-base">
-                                Technical writing, courses, and certifications
-                                from my journey of building software.
+                            <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-sm">
+                               Technical writing, courses, and certifications from my journey of building software.
                             </p>
                         </div>
 

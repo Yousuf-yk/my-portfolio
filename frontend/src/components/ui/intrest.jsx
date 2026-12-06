@@ -19,13 +19,15 @@ function Intrest() {
   return (
     <section className="mx-auto w-full max-w-6xl px-4 py-10 md:px-6 md:py-12">
       <div className="mb-8">
-        <p className="text-xs uppercase tracking-[0.25em] text-neutral-500">
-          Beyond the code
-        </p>
+        <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B86F53]">
+            Beyond the code
+          </p>
 
-        <h2 className="mt-1 text-2xl font-semibold md:text-3xl">
-          My Interests
-        </h2>
+          <h2 className="text-2xl font-bold tracking-tight text-[var(--text-main)] sm:text-3xl">
+          MY INTERESTS
+          </h2>
+
+          
       </div>
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
