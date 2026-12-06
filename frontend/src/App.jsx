@@ -43,7 +43,7 @@ function AppContent() {
 
       <SmoothScroll>
         <main
-          className={`mx-auto w-full max-w-6xl px-[2px] ${location.pathname === "/" ? "pt-0" : "pt-10"
+          className={`mx-auto w-full max-w-5xl px-[2px] ${location.pathname === "/" ? "pt-0" : "pt-10"
             }`}
         >
           <ScrollToTop />
@@ -57,7 +57,7 @@ function AppContent() {
           </Routes>
         </main>
 
-        <div className="mx-auto w-full max-w-6xl px-[2px]">
+        <div className="mx-auto w-full max-w-5xl px-[2px]">
           
           <QuoteSection />
           <Footer />

@@ -199,3 +199,22 @@ textarea:focus-visible {
     animation: none;
   }
 }
+
+
+
+/* Add to index.css / App.css */
+.gh-scroll {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #30363d transparent;
+}
+.gh-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.gh-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.gh-scroll::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 9999px;
+}

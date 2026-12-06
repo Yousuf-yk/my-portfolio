@@ -3,35 +3,40 @@ import React from "react";
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 
 const ProjectCard = ({ project }) => {
-  const isCompleted = project.status === "Completed";
-
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] transition-all duration-300 hover:border-[var(--text-secondary)]/30">
-      <div className="relative overflow-hidden">
+    <article className="grid grid-cols-1 gap-5 border border-dashed border-[var(--text-secondary)]/40 p-4 transition-colors duration-300 hover:border-[var(--text-secondary)] sm:p-5 lg:grid-cols-2 lg:items-center lg:gap-8">
+
+      {/* Project Image */}
+      <div className="overflow-hidden">
         <img
           src={project.image}
           alt={`${project.name} preview`}
           loading="lazy"
-          className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025] sm:aspect-[1.9/1]"
+          className="aspect-[16/9] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
         />
       </div>
 
-      <div className="flex flex-1 flex-col p-4 sm:p-5 lg:p-6">
-        <div className="flex items-center justify-between gap-3">
-          <h3 className="min-w-0 text-xl font-semibold tracking-tight text-[var(--text-main)] sm:text-2xl lg:text-3xl">
+      {/* Project Information */}
+      <div className="flex min-w-0 flex-col">
+
+        {/* Title and Links */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+
+          <h3 className="text-xl font-bold tracking-tight text-[var(--text-main)] sm:text-2xl">
             {project.name}
           </h3>
 
-          <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-2">
+
             {project.live && project.live !== "#" && (
               <a
                 href={project.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`View ${project.name} live`}
-                className="text-[var(--text-secondary)] transition-all duration-300 hover:-translate-y-1 hover:rotate-12 hover:text-[var(--text-main)]"
+                className="inline-flex items-center gap-2 border border-[var(--text-secondary)]/40 px-2.5 py-1.5 text-xs font-semibold transition-colors hover:border-[var(--text-main)] hover:bg-[var(--text-main)] hover:text-[var(--bg-main)] sm:text-sm"
               >
-                <FaExternalLinkAlt className="h-4 w-4 sm:h-5 sm:w-5" />
+                <FaExternalLinkAlt />
+                Live
               </a>
             )}
 
@@ -40,62 +45,42 @@ const ProjectCard = ({ project }) => {
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`View ${project.name} source code`}
-                className="text-[var(--text-secondary)] transition-all duration-300 hover:-translate-y-1 hover:-rotate-12 hover:text-[var(--text-main)]"
+                className="inline-flex items-center gap-2 border border-[var(--text-secondary)]/40 px-2.5 py-1.5 text-xs font-semibold transition-colors hover:border-[var(--text-main)] hover:bg-[var(--text-main)] hover:text-[var(--bg-main)] sm:text-sm"
               >
-                <FaGithub className="h-5 w-5 sm:h-6 sm:w-6" />
+                <FaGithub className="text-base" />
+                GitHub
               </a>
             )}
+
           </div>
         </div>
 
-        <p className="mt-3 line-clamp-2 text-sm leading-6 text-[var(--text-secondary)] sm:mt-4 sm:text-base sm:leading-7">
+        {/* Description */}
+        <p className="mt-3 text-sm leading-6 text-[var(--text-secondary)] sm:text-base sm:leading-7">
           {project.description}
         </p>
 
-        <div className="mt-auto pt-7 sm:pt-9 lg:pt-10">
-          <p className="mb-3 text-xs font-medium tracking-wide text-[var(--text-main)] sm:text-sm">
-            TECH-STACK
-          </p>
+        {/* Technologies */}
+        <div className="mt-4">
 
-          <div className="flex flex-col items-start gap-4 min-[420px]:flex-row min-[420px]:items-center min-[420px]:justify-between">
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-              {project.techStack?.map((tech) => (
-                <div
-                  key={tech.name}
-                  title={tech.name}
-                  className="flex h-8 w-8 items-center justify-center transition-transform duration-300 hover:-translate-y-1 sm:h-9 sm:w-9"
-                >
-                  <img
-                    src={tech.src}
-                    alt={tech.name}
-                    loading="lazy"
-                    className={`h-7 w-7 object-contain sm:h-8 sm:w-8 ${
-                      tech.darkIcon ? "dark:invert" : ""
-                    }`}
-                  />
-                </div>
-              ))}
-            </div>
+          <h4 className="mb-2 text-sm font-bold text-[var(--text-main)] sm:text-base">
+            Technologies Used:
+          </h4>
 
-            <span
-              className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-medium sm:text-sm ${
-                isCompleted
-                  ? "bg-emerald-500/10 text-[var(--text-main)]"
-                  : "bg-[var(--bg-main)] text-[var(--text-secondary)]"
-              }`}
-            >
+          <div className="flex flex-wrap gap-2">
+
+            {project.techStack?.map((tech) => (
               <span
-                className={`h-2 w-2 rounded-full ${
-                  isCompleted
-                    ? "bg-emerald-500"
-                    : "border border-current"
-                }`}
-              />
-              {project.status}
-            </span>
+                key={tech.name}
+                className="border border-[var(--text-secondary)]/40 bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-[var(--text-main)] sm:text-sm"
+              >
+                {tech.name}
+              </span>
+            ))}
+
           </div>
         </div>
+
       </div>
     </article>
   );

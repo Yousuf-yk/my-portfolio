@@ -18,28 +18,33 @@ function Projects() {
         <div className="absolute top-0 h-[600px] w-[600px] -translate-y-1/4 rounded-full bg-neutral-400/[0.03] blur-3xl" />
       </div>
 
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-5xl">
         {/* Editorial Header Section */}
-        <div className="mb-16 flex flex-col items-center text-center md:mb-24">
-          <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--text-secondary)]">
-            Portfolio
+        <div className="mb-5 flex flex-col  text-left md:mb-10">
+          <div className="mb-5">
+          <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B86F53]">
+            Expertise
           </p>
-          
-          <h2 className="text-3xl font-bold tracking-tight text-[var(--text-main)] sm:text-4xl lg:text-[40px]">
-            Selected Works.
+
+          <h2 className="text-2xl font-bold tracking-tight text-[var(--text-main)] sm:text-3xl">
+            PROJECTS
           </h2>
-          
-          <p className="mt-6 max-w-xl text-sm font-light leading-relaxed text-[var(--text-secondary)]">
-            A curated selection of real-world applications focusing on clean architecture, seamless integrations, and refined user experiences.
+
+          <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-sm">
+            I build full-stack applications.
           </p>
+        </div>
         </div>
 
         {/* Project Grid */}
-        <div className="grid gap-12 md:grid-cols-2 md:gap-16">
+        {/* Project List */}
+        <div className="flex flex-col gap-8">
           {visibleProjects.map((project, index) => (
-            <React.Fragment key={project.id}>
-              <ProjectCard project={project} index={index} />
-            </React.Fragment>
+            <ProjectCard
+              key={project.id}
+              project={project}
+              index={index}
+            />
           ))}
         </div>
 

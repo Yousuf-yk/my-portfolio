@@ -161,49 +161,43 @@ function ProjectsPage() {
           )}
         </div>
 
-        {/* Projects Grid */}
-        {filteredProjects.length > 0 ? (
-          <div className="grid grid-cols-1 items-stretch gap-8 md:grid-cols-2 lg:gap-10">
+     {/* Projects Grid */}
+{filteredProjects.length > 0 ? (
+  <div className="grid grid-cols-1 items-stretch gap-8 lg:gap-10">
+    {filteredProjects.map((project) => {
+      const originalIndex = projects.findIndex(
+        (item) => item.id === project.id
+      );
 
-            {filteredProjects.map((project) => {
-              const originalIndex = projects.findIndex(
-                (item) => item.id === project.id
-              );
+      return (
+        <ProjectCard
+          key={project.id}
+          project={project}
+          index={originalIndex}
+        />
+      );
+    })}
+  </div>
+) : (
+  /* Empty Search State */
+  <div className="flex min-h-[280px] flex-col items-center justify-center text-center">
+    <h3 className="text-xl font-semibold">No projects found.</h3>
 
-              return (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  index={originalIndex}
-                />
-              );
-            })}
+    <p className="mt-2 max-w-sm text-sm text-[var(--text-secondary)]">
+      Try another project name, technology or filter.
+    </p>
 
-          </div>
-        ) : (
-          /* Empty Search State */
-          <div className="flex min-h-[280px] flex-col items-center justify-center text-center">
-
-            <h3 className="text-xl font-semibold">
-              No projects found.
-            </h3>
-
-            <p className="mt-2 max-w-sm text-sm text-[var(--text-secondary)]">
-              Try another project name, technology or filter.
-            </p>
-
-            <button
-              onClick={() => {
-                setSearchQuery("");
-                setActiveFilter("All");
-              }}
-              className="mt-5 text-sm font-medium underline underline-offset-4 transition-opacity hover:opacity-60"
-            >
-              Clear search
-            </button>
-
-          </div>
-        )}
+    <button
+      onClick={() => {
+        setSearchQuery("");
+        setActiveFilter("All");
+      }}
+      className="mt-5 text-sm font-medium underline underline-offset-4 transition-opacity hover:opacity-60"
+    >
+      Clear search
+    </button>
+  </div>
+)}
 
       </section>
     </main>
