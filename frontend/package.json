@@ -11,7 +11,10 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
+    "@fontsource-variable/fraunces": "^6.0.0",
     "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "@fontsource-variable/manrope": "^6.0.0",
     "@splinetool/react-spline": "^4.1.0",
     "@swc/helpers": "^0.5.23",
     "@tailwindcss/vite": "^4.3.3",

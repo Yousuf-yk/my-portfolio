@@ -5,98 +5,107 @@ const GlowButton = ({
   className = "",
   type = "button",
   disabled = false,
+  onClick,
 }) => {
   return (
     <>
       <style>{`
-        @keyframes rotate {
-          100% {
-            transform: rotate(1turn);
-          }
+        .glow-button-wrap {
+          position: relative;
+          isolation: isolate;
+          display: inline-flex;
+          padding: 1px;
+          border-radius: 9999px;
+          background: linear-gradient(
+            120deg,
+            var(--border-color),
+            var(--brand),
+            var(--brand-deep),
+            var(--border-color)
+          );
+          background-size: 200% 200%;
+          transition:
+            background-position 0.5s ease,
+            transform 0.3s var(--expo-out),
+            box-shadow 0.3s ease;
         }
 
-        .rainbow::before {
+        .glow-button-wrap::before {
           content: "";
           position: absolute;
-          z-index: -2;
-          left: -50%;
-          top: -50%;
-          width: 200%;
-          height: 200%;
+          inset: 2px;
+          z-index: -1;
+          border-radius: inherit;
+          background: var(--brand);
+          filter: blur(12px);
+          opacity: 0;
+          transition: opacity 0.3s ease;
+        }
+
+        .glow-button-wrap:hover {
           background-position: 100% 50%;
-          background-repeat: no-repeat;
-          background-size: 50% 30%;
-          filter: blur(6px);
-          background-image: linear-gradient(
-            #ff0a7f,
-            #780eff
-          );
-          animation: rotate 4s linear infinite;
+          transform: translateY(-2px);
+          box-shadow: 0 5px 18px
+            color-mix(in srgb, var(--brand) 13%, transparent);
         }
 
-        .glow-button {
-          background: #ffffff;
-          color: #000000;
+        .glow-button-wrap:hover::before {
+          opacity: 0.35;
         }
 
-        .dark .glow-button {
-          background: #000000;
-          color: #ffffff;
+        .glow-button-inner {
+          position: relative;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          min-height: 44px;
+          padding: 11px 26px;
+          border-radius: inherit;
+          background: var(--bg-card);
+          color: var(--text-main);
+          font-family: var(--font-sans);
+          font-size: 13px;
+          font-weight: 600;
+          letter-spacing: 0.01em;
+          white-space: nowrap;
+          transition:
+            background 0.3s ease,
+            color 0.3s ease;
         }
 
-        .glow-button:hover {
-          background: #f8f8f8;
+        .glow-button-wrap:hover .glow-button-inner {
+          background: var(--bg-main);
         }
 
-        .dark .glow-button:hover {
-          background: #111111;
+        .glow-button-wrap:active {
+          transform: translateY(0) scale(0.97);
+        }
+
+        .glow-button-wrap:has(button:disabled) {
+          opacity: 0.5;
+          pointer-events: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .glow-button-wrap,
+          .glow-button-wrap::before,
+          .glow-button-inner {
+            transition: none;
+          }
         }
       `}</style>
-{/* var(--border-color) */}
-      <div
-        className={`
-          rainbow
-          relative
-          z-0
-          inline-flex
-          items-center
-          justify-center
-          overflow-hidden
-          rounded-full
-          p-0.5
-          transition-transform
-          duration-300
-          hover:scale-105
-          active:scale-100
-          ${disabled ? "pointer-events-none opacity-50" : ""}
-        `}
-      >
+
+      <span className="glow-button-wrap">
         <button
           type={type}
           disabled={disabled}
-          className={`
-            glow-button
-            relative
-            z-10
-            inline-flex
-            items-center
-            justify-center
-            whitespace-nowrap
-            rounded-full
-            px-8
-            py-3
-            text-sm
-            font-medium
-            transition-colors
-            duration-300
-            disabled:cursor-not-allowed
-            disabled:opacity-50
-            ${className}
-          `}
+          onClick={onClick}
+          className={`glow-button-inner ${className}`}
         >
           {children}
         </button>
-      </div>
+      </span>
     </>
   );
 };

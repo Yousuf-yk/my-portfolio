@@ -1,45 +1,53 @@
-
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
 
-/* Font styling */
+/* Fonts */
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Font styling (font-sans, font-serif, font-mono utilities) */
 @theme {
+  --font-sans: "Manrope Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Fraunces Variable", Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
   --font-Googleheading: "Isometra", sans-serif;
 }
 
 /* Tailwind dark variant */
 @custom-variant dark (&:is(.dark *));
 
-/* Light theme */
+/* Light theme: warm ivory, espresso ink, terracotta */
 :root {
-  --bg-main: #ffffff;
-  --bg-card: #ffffff;
+  --bg-main: #faf7f2;
+  --bg-card: #fffdf9;
 
-  --text-main: #111827;
-  --text-secondary: #6b7280;
+  --text-main: #221b16;
+  --text-secondary: #6f645b;
 
-  --text-span: linear-gradient(
-    120deg,
-    #737373 0%,
-    #262626 45%,
-    #a31621 100%
-  );
+  --brand: #b86f53;
+  --brand-deep: #6f2f45;
 
-  --border-color: #e5e7eb;
+  --text-span: linear-gradient(120deg, #6f645b 0%, #221b16 45%, #9d5642 100%);
+
+  --border-color: #e9e0d4;
   --expo-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Dark theme */
+/* Dark theme: deep espresso, cream */
 .dark {
-  --bg-main: #0f0e0c;
-  --bg-card: #171512;
+  --bg-main: #100d0b;
+  --bg-card: #191512;
 
-  --text-main: #f5f0e6;
-  --text-secondary: #b8b0a3;
+  --text-main: #f5eee3;
+  --text-secondary: #b9ada0;
 
-  --border-color: #302c26;
+  --brand-deep: #d9bfa0;
+
+  --text-span: linear-gradient(120deg, #b9ada0 0%, #f5eee3 45%, #d08a6c 100%);
+
+  --border-color: #322a23;
 }
 
 /* Tailwind v4 + shadcn theme mapping */
@@ -52,7 +60,9 @@
 
   --color-border: var(--border-color);
   --color-input: var(--border-color);
-  --color-ring: var(--text-secondary);
+  --color-ring: var(--brand);
+
+  --color-brand: var(--brand);
 }
 
 /* Base */
@@ -72,14 +82,9 @@ body {
   min-height: 100vh;
   margin: 0;
 
-  font-family:
-    "Geist Variable",
-    Inter,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 
   background: var(--bg-main);
   color: var(--text-main);
@@ -91,7 +96,10 @@ body {
 
 .app-wrapper {
   min-height: 100vh;
-  background: var(--bg-main);
+  /* Soft warm light at the top of the page */
+  background:
+    radial-gradient(900px 420px at 50% -80px, color-mix(in srgb, var(--brand) 10%, transparent), transparent 70%),
+    var(--bg-main);
   color: var(--text-main);
 
   transition:
@@ -131,7 +139,7 @@ body {
 
 /* Selection */
 ::selection {
-  background: rgba(16, 185, 129, 0.2);
+  background: rgba(184, 111, 83, 0.28);
   color: inherit;
 }
 
@@ -150,7 +158,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #10b981;
+  background: var(--brand);
 }
 
 /* Focus */
@@ -158,13 +166,8 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #10b981;
+  outline: 2px solid var(--brand);
   outline-offset: 3px;
-}
-
-/* Global border */
-* {
-  border-color: var(--border-color);
 }
 
 /* shadcn base layer */
@@ -174,7 +177,19 @@ textarea:focus-visible {
   }
 
   html {
-    font-family: "Geist Variable", sans-serif;
+    font-family: var(--font-sans);
+  }
+
+  /* Stylish serif for every main heading */
+  h1,
+  h2 {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+  }
+
+  h3,
+  h4 {
+    font-family: var(--font-sans);
   }
 }
 
@@ -200,21 +215,22 @@ textarea:focus-visible {
   }
 }
 
-
-
-/* Add to index.css / App.css */
+/* GitHub graph scrollbar */
 .gh-scroll {
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: #30363d transparent;
+  scrollbar-color: var(--border-color) transparent;
 }
+
 .gh-scroll::-webkit-scrollbar {
   height: 6px;
 }
+
 .gh-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
+
 .gh-scroll::-webkit-scrollbar-thumb {
-  background: #30363d;
+  background: var(--border-color);
   border-radius: 9999px;
 }
